@@ -16,7 +16,7 @@
       "rollForward": false
     },
     "xrmdefinitelytyped": {
-      "version": "7.0.0-preview.11",
+      "version": "7.0.0-preview.12",
       "commands": [
         "xdt"
       ],
