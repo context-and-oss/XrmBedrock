@@ -30,7 +30,7 @@
       "rollForward": false
     },
     "xrmmockup.metadatagenerator": {
-      "version": "1.2.1",
+      "version": "1.2.2",
       "commands": [
         "xrmmockup-metadata"
       ],
