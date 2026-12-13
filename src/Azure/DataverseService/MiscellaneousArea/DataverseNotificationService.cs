@@ -14,7 +14,10 @@ public class DataverseNotificationService(IOrganizationServiceAsync2 client)
     {
         ArgumentNullException.ThrowIfNull(recordRef);
 
+        // The target table is supplied at runtime, so there is no single generated proxy to use.
+#pragma warning disable CT0014
         var record = client.Retrieve(recordRef.LogicalName, recordRef.Id, new ColumnSet("ownerid"));
+#pragma warning restore CT0014
         var owner = record.GetAttributeValue<EntityReference>("ownerid");
 
         var request = new OrganizationRequest
