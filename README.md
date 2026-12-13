@@ -47,7 +47,9 @@ On headless Linux the cache may use unencrypted files; keep the user's cache pri
 Do not commit tokens or secrets. `DataverseUrl` overrides the URL without editing files.
 `DOTNET_ENVIRONMENT=test`, `uat` or `prod` selects an environment-specific settings file.
 
-XrmContext writes proxies to `src/Shared/SharedContext/Generated`, XDT writes declarations
+XrmContext writes proxies to `src/Shared/SharedContext/Generated`. The template sets
+`XrmContext:NullableTypes` to `false` to request legacy nullability syntax for generated
+proxies without changing the project-wide C# nullable settings. XDT writes declarations
 and runtime option-set objects to `src/Dataverse/WebResources/typings/XRM`, and XrmMockup
 writes metadata to `test/Tests/MetadataGenerated`. XDT uses npm `@types/xrm` and
 `@delegateas/xrmquery`; no bundled legacy XrmQuery scripts or executables are needed.

@@ -14,6 +14,8 @@ public class SolutionComponentJob : IJob
 
         var sevenDaysAgo = DateTime.UtcNow.AddDays(-7);
 
+        // The template does not generate a proxy for solutioncomponent.
+#pragma warning disable CT0014
         var query = new QueryExpression("solutioncomponent")
         {
             ColumnSet = new ColumnSet("objectid", "componenttype", "modifiedonbehalfby", "createdonbehalfby", "modifiedon"),
@@ -25,6 +27,7 @@ public class SolutionComponentJob : IJob
                 },
             },
         };
+#pragma warning restore CT0014
 
         var results = ctx.OrgService.RetrieveMultiple(query);
 
