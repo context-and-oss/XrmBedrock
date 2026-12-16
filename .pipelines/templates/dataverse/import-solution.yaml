@@ -41,7 +41,7 @@ steps:
         Invoke-Tool solutionextender (@('pre-import', '--zip', $zip, '--apply') + $connection)
         # Wait for successful import before restoring extended metadata.
         Invoke-Tool pac @('solution', 'import', '--environment', $environmentUrl, '--path', $zip, '--settings-file', $deploymentSettingsFile, '--activate-plugins')
-        Invoke-Tool solutionextender (@('post-import', '--zip', $zip, '--apply', '--reassign-workflows') + $connection)
+        Invoke-Tool solutionextender (@('post-import', '--zip', $zip, '--apply') + $connection)
     env:
       DataverseUrl: $(DataverseUrl)
 
