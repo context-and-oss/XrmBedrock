@@ -262,7 +262,8 @@ pwsh Setup/printFederatedCredentials.ps1 -password "<your-cert-password>" -envir
 
 Create a new environment variable that will contain the storage account URL.
 
-Update the reference to that variable in `src/Dataverse/SharedPluginLogic/Logic/Azure/AzureConfigSetter.cs`.
+Update the reference to that variable in
+[AzureConfigSetter.cs](src/Dataverse/Plugins/Logic/Azure/AzureConfigSetter.cs).
 
 ## Infrastructure validation
 

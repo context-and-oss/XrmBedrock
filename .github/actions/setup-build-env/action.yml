@@ -41,7 +41,7 @@ runs:
       run: |
         # Sample contexts and metadata are intentionally excluded from the template package.
         # Copy them from the checkout to build offline without a Dataverse login.
-        Copy-Item -Path "$env:INITIAL_SETUP_PATH/SharedTest/MetadataGenerated" -Destination "test/Tests" -Recurse -Force
+        Copy-Item -Path "$env:INITIAL_SETUP_PATH/Tests/MetadataGenerated" -Destination "test/Tests" -Recurse -Force
         Copy-Item -Path "$env:INITIAL_SETUP_PATH/SharedContext" -Destination "src/Shared" -Recurse -Force
 
         New-Item -ItemType Directory -Force "src/Dataverse/WebResources/typings" | Out-Null

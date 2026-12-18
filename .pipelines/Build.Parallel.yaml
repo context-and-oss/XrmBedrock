@@ -85,14 +85,15 @@ stages:
           vmImage: "windows-latest"
         # Single test job. To shard the run across several agents, replace this job with a
         # matrix strategy — each entry runs on its own agent with a different testFilter.
+        # Replace the example namespace below with one from your Tests project.
         # Shards 1..n use positive (~) filters; add a catch-all "Rest" shard whose negated
         # (!~) filters mirror every ~ token so new namespaces are never skipped:
         #   strategy:
         #     matrix:
         #       Economy:
-        #         testFilter: 'FullyQualifiedName~IntegrationTests.EconomyArea'
+        #         testFilter: 'FullyQualifiedName~Tests.EconomyArea'
         #       Rest:
-        #         testFilter: 'FullyQualifiedName!~IntegrationTests.EconomyArea'
+        #         testFilter: 'FullyQualifiedName!~Tests.EconomyArea'
         # then forward the per-shard value below: testFilter: $(testFilter)
         steps:
           - template: templates/test-steps.yaml
