@@ -15,7 +15,7 @@
 			<InputAssemblies Include="$(TargetDir)System.Threading.Tasks.Extensions.dll" />
 			<InputAssemblies Include="$(TargetDir)System.Text.Json.dll" />
 		</ItemGroup>
-        <ILRepack InputAssemblies="@(InputAssemblies)" OutputFile="$(TargetDir)Merged.$(TargetFileName)"
+        <ILRepack CopyAttributes="true" InputAssemblies="@(InputAssemblies)" OutputFile="$(TargetDir)Merged.$(TargetFileName)"
                   KeyFile="$(MSBuildProjectDirectory)/../../../templatecompanyname.snk"
                   LibraryPath="$(TargetFrameworkDirectory);$(TargetDir)" Parallel="true" />
   </Target>
