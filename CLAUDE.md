@@ -21,10 +21,10 @@ Always validate changes before completing work:
 
 ```bash
 # Build the solution
-dotnet build --configuration Release
+dotnet build templatecompanyname.slnx --configuration Release
 
 # Run tests
-dotnet test --configuration Release
+dotnet test templatecompanyname.slnx --configuration Release
 ```
 
 ## Development Workflow
@@ -38,26 +38,17 @@ dotnet test --configuration Release
 
 ## Project Structure
 
-This is a mono repository with multiple connected systems. All these systems use Dataverse as their main storage system, and is therefore tightly connected to that data model.
-
-- [.config](.config): Contains dotnet tools used in the project.
-- [.pipelines](.pipeline): Azure Devops yaml definitions.
-- [src](src): Contains application code:
-  - [Azure](src/Azure): Contains several projects that provide outside access to Dataverse or do Asynchronous business logic.
-    - [DataverseService](src/Azure/DataverseService): Contains all services that contact from Azure to Dataverse.
-    - [*FunctionApp](src/Azure/*FunctionApp): Azure Function App that uses services from DataverseService.
-    - [*Api](src/Azure/*Api): Minimal Api Web App that uses services from DataverseService.
-  - [Dataverse](src/Dataverse): Contains the code running in Dataverse.
-    - [SharedPluginLogic](src/Dataverse/SharedPluginLogic): A shared code project. Provides plugin code for the synchronous business logic.
-    - [WebResources](src/Dataverse/WebResources): Form-event scripts and self-contained HTML pages (`src/html/`) with DataverseHtml linting.
-    - [Plugins](src/Dataverse/Plugins): Read only! A .NET 4.8 class library. The output of this project will be deployed to Dataverse. Uses the output of SharedPluginLogic.
-    - [PluginsNetCore](src/Dataverse/PluginsNetCore): Read only! A modern .NET class library. The output of this project will be used in tests. Uses the output of SharedPluginLogic. No files should be added to this project directly.
-  - [Shared](src/Shared): Contains code that is shared between Azure and Dataverse business logic.
-    - [SharedDomain](src/Shared/SharedDomain): A shared code project. Contains any backend domain classes used to communicate between Azure and Dataverse. This project should only contain domain classes used for this purpose. Domain classes that are used exclusively in either Azure or Dataverse should be defined there instead of this shared place.
-    - [SharedDataverseLogic](src/Shared/SharedDataverseLogic): A shared code project. Contains any backend business logic that is used both in Azure and Dataverse.
-    - [SharedContext](src/Shared/SharedContext): Read only! A shared code project. Contains the proxy classes that are generated from Dataverse. This defines the tables, attributes, and relations available in Dataverse.
-    - [NetCoreContext](src/Shared/NetCoreContext): Read only! A class library that exposes the files in SharedContext as a newer .NET.
-- [test](test): Contains all tests for the application code.
-  - [IntegrationTests](test/IntegrationTests): Contains tests that run Azure and Dataverse business logic together locally.
-  - [SharedTest](test/SharedTest): Contains the files shared between test projects.
-- [Infrastructure](Infrastructure): Azure Bicep scripts (IaC).
+- [.config](.config): Local .NET tool manifest.
+- [.pipelines](.pipelines): Azure DevOps pipeline definitions.
+- [src](src): Application code.
+  - [Azure](src/Azure): Azure-side Dataverse integration and asynchronous business logic.
+    - [DataverseService](src/Azure/DataverseService): Services for accessing Dataverse from Azure. Optional Azure Function Apps and APIs can use this project.
+  - [Dataverse](src/Dataverse): Plugins, console jobs, and web resources.
+    - [Plugins](src/Dataverse/Plugins): Plugin and Custom API code. The .NET Framework 4.8 build is deployed to Dataverse; the .NET 10 build is used by tests.
+    - [ConsoleJobs](src/Dataverse/ConsoleJobs): Standalone jobs that connect to Dataverse.
+    - [WebResources](src/Dataverse/WebResources): Form-event scripts and self-contained HTML pages (`src/html/`).
+  - [Shared](src/Shared): Libraries used by both Azure and Dataverse projects.
+    - [SharedDomain](src/Shared/SharedDomain): Shared domain types and utilities, including `XrmDeltaMapper`. Keep code used by only one application in that application.
+    - [SharedContext](src/Shared/SharedContext): Dataverse data-access helpers and generated proxy types. Regenerate files under `Generated/` rather than editing them by hand.
+- [test/Tests](test/Tests): XrmMockup test infrastructure and tests for Azure and Dataverse code.
+- [Infrastructure](Infrastructure): Azure infrastructure-as-code (Bicep).
